@@ -1,0 +1,55 @@
+{
+  "name": "offline-evals",
+  "version": "0.1.0",
+  "description": "Evals for browser extensions that run on local models: suites, graders, local model targets, recorded replies, reports.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.24.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dkobia/offline-evals.git"
+  },
+  "keywords": ["evals", "llm", "local-models", "ollama", "lm-studio", "browser-extension"],
+  "bin": {
+    "offline-evals": "./bin/offline-evals.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "default": "./dist/dom.js"
+    }
+  },
+  "files": ["bin", "dist", "!dist/**/*.test.*", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "pnpm build",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "peerDependencies": {
+    "linkedom": ">=0.18.0"
+  },
+  "peerDependenciesMeta": {
+    "linkedom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "linkedom": "^0.18.13",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  }
+}
