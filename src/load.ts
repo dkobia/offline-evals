@@ -135,7 +135,7 @@ export async function loadSuites(file: string, root: string): Promise<Suite[]> {
     bundle: true,
     platform: "node",
     format: "esm",
-    target: "node20",
+    target: "node22",
     sourcemap: "inline",
     logLevel: "silent",
     absWorkingDir: root,
